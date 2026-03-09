@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudNet Study • Resources</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <button id="backToTop" class="back-to-top" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-cloud"></i>
+                <span>CloudNet Study</span>
+            </div>
+            
+            <div class="theme-toggle-nav">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="resources.html" class="active">Resources</a>
+            </nav>
+            
+            <div class="auth-section">
+                <div class="notification-bell" onclick="toggleNotificationCenter()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-dropdown">
+                        <button class="btn-user" onclick="toggleUserDropdown()">
+                            <img id="userProfilePhoto" src="https://via.placeholder.com/30x30/2563eb/ffffff?text=U" alt="profile" class="profile-thumb">
+                            <span id="userNameDisplay">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content" id="userDropdown">
+                            <a href="#" onclick="showProfileSettings()">
+                                <i class="fas fa-user-cog"></i> Profile Settings
+                            </a>
+                            <a href="#" onclick="showChangeUsername()">
+                                <i class="fas fa-user-edit"></i> Change Username
+                            </a>
+                            <a href="#" onclick="showChangePassword()">
+                                <i class="fas fa-key"></i> Change Password
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="logout()" class="text-danger">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Center -->
+    <div id="notificationCenter" class="notification-center">
+        <div class="notification-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="clear-all-btn" onclick="clearAllNotifications()">Clear All</button>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+    </div>
+
+    <main class="resources-main">
+        <div class="resources-header">
+            <h1>📚 Learning Resources</h1>
+            <p>Comprehensive study materials with detailed notes and examples</p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="category-tabs" style="justify-content: center; margin-bottom: 40px;">
+            <button class="category-tab active" onclick="filterResources('all')">All</button>
+            <button class="category-tab" onclick="filterResources('cloud')">Cloud</button>
+            <button class="category-tab" onclick="filterResources('os')">OS</button>
+            <button class="category-tab" onclick="filterResources('c')">C Programming</button>
+            <button class="category-tab" onclick="filterResources('networking')">Networking</button>
+            <button class="category-tab" onclick="filterResources('web')">Web Dev</button>
+            <button class="category-tab" onclick="filterResources('database')">Database</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div style="max-width: 600px; margin: 0 auto 40px;">
+            <div class="input-group">
+                <i class="fas fa-search"></i>
+                <input type="text" id="resourceSearch" placeholder="Search resources..." onkeyup="searchResources(this.value)">
+            </div>
+        </div>
+
+        <div class="resources-grid" id="resourcesContainer">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Topic Detail Modal -->
+    <div id="topicDetailModal" class="modal">
+        <div class="modal-content topic-detail-modal">
+            <span class="close" onclick="closeModal('topicDetailModal')">&times;</span>
+            <div id="topicDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Notes List Modal -->
+    <div id="notesListModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('notesListModal')">&times;</span>
+            <h2><i class="fas fa-sticky-note"></i> Available Notes</h2>
+            <div id="notesListContent" class="notes-list"></div>
+        </div>
+    </div>
+
+    <!-- Note Viewer Modal -->
+    <div id="noteViewerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('noteViewerModal')">&times;</span>
+            <div id="noteViewerContent"></div>
+        </div>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            <h2><i class="fas fa-user-circle"></i> Profile Settings</h2>
+            
+            <div class="profile-photo-section">
+                <img id="profilePhotoPreview" src="https://via.placeholder.com/100x100/2563eb/ffffff?text=U" alt="profile">
+                <div class="photo-upload">
+                    <label for="photoUpload" class="upload-btn">
+                        <i class="fas fa-camera"></i> Upload Photo
+                    </label>
+                    <input type="file" id="photoUpload" accept="image/*" onchange="previewPhoto(this)" style="display: none;">
+                    <button onclick="removePhoto()" class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+            </div>
+
+            <div class="profile-forms">
+                <div class="change-username-form">
+                    <h3>Change Username</h3>
+                    <input type="text" id="currentUsername" placeholder="Current username" readonly>
+                    <input type="text" id="newUsername" placeholder="New username">
+                    <button onclick="updateUsername()" class="profile-btn">Update Username</button>
+                </div>
+
+                <div class="change-password-form">
+                    <h3>Change Password</h3>
+                    <input type="password" id="currentPassword" placeholder="Current password">
+                    <input type="password" id="newPassword" placeholder="New password">
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                    <button onclick="updatePassword()" class="profile-btn">Update Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Timer -->
+    <div class="study-timer">
+        <div class="timer-display">
+            <i class="fas fa-clock"></i>
+            <span id="timerDisplay">25:00</span>
+        </div>
+        <button onclick="startTimer()" class="timer-btn"><i class="fas fa-play"></i></button>
+        <button onclick="pauseTimer()" class="timer-btn"><i class="fas fa-pause"></i></button>
+        <button onclick="resetTimer()" class="timer-btn"><i class="fas fa-redo"></i></button>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="message" class="message-toast"></div>
+
+    <script src="script.js"></script>
+    <script src="resources.js"></script>
+</body>
+</html>

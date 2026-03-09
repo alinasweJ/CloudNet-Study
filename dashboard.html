@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudNet Study • Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <button id="backToTop" class="back-to-top" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-cloud"></i>
+                <span>CloudNet Study</span>
+            </div>
+            
+            <div class="theme-toggle-nav">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#home" class="active">Home</a>
+                <a href="#cloud">Cloud</a>
+                <a href="#os">OS</a>
+                <a href="#cprogramming">C</a>
+                <a href="#java">Java</a>
+                <a href="#lan">LAN</a>
+                <a href="#wan">WAN</a>
+                <a href="resources.html">Resources</a>
+            </nav>
+            
+            <div class="auth-section">
+                <div class="notification-bell" onclick="toggleNotificationCenter()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-dropdown">
+                        <button class="btn-user" onclick="toggleUserDropdown()">
+                            <img id="userProfilePhoto" src="https://via.placeholder.com/30x30/2563eb/ffffff?text=U" alt="profile" class="profile-thumb">
+                            <span id="userNameDisplay">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content" id="userDropdown">
+                            <a href="#" onclick="showProfileSettings()">
+                                <i class="fas fa-user-cog"></i> Profile Settings
+                            </a>
+                            <a href="#" onclick="showChangeUsername()">
+                                <i class="fas fa-user-edit"></i> Change Username
+                            </a>
+                            <a href="#" onclick="showChangePassword()">
+                                <i class="fas fa-key"></i> Change Password
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="logout()" class="text-danger">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Center -->
+    <div id="notificationCenter" class="notification-center">
+        <div class="notification-header">
+            <h3><i class="fas fa-bell"></i> Notifications</h3>
+            <button class="clear-all-btn" onclick="clearAllNotifications()">Clear All</button>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+    </div>
+
+    <!-- Maintenance Mode Banner -->
+    <div id="maintenanceBanner" class="maintenance-banner" style="display: none;">
+        <i class="fas fa-tools"></i>
+        <span>System is currently under maintenance. Some features may be limited.</span>
+    </div>
+
+    <!-- Announcements Container -->
+    <div id="announcementsContainer" class="announcements-container" style="display: none;"></div>
+
+    <div class="main-container">
+        <!-- Welcome Banner - Professional Design -->
+        <div class="welcome-banner" id="home">
+            <div class="welcome-content">
+                <i class="fas fa-star" id="welcomeIcon"></i>
+                <h1 id="welcomeMessage">Welcome back, <span id="welcomeUserName">Student</span>!</h1>
+                <p>Your personalized learning dashboard. Track your progress, access study materials, and continue your journey to mastery.</p>
+            </div>
+        </div>
+
+        <!-- Study Streak -->
+        <div class="streak-card">
+            <div class="streak-info">
+                <i class="fas fa-fire"></i>
+                <span id="studyStreak">0</span> day streak! Keep learning!
+            </div>
+        </div>
+
+        <!-- Most Viewed Topics -->
+        <section class="most-viewed-section">
+            <h2><i class="fas fa-fire"></i> Most Viewed Topics Today</h2>
+            <div class="topics-carousel" id="mostViewedTopics">
+                <!-- Will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Cloud Computing Section -->
+            <section id="cloud" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-cloud"></i> Cloud Computing Study Guide</h2>
+                    <p>Master cloud architecture, services, and deployment models</p>
+                </div>
+                
+                <div class="cards-grid" id="cloudTopics">
+                    <!-- Topics will be populated by JS -->
+                </div>
+                
+                <!-- Uploaded Content for Cloud -->
+                <div id="cloudUploadedContent" class="uploaded-content" style="display: none;"></div>
+            </section>
+
+            <!-- Operating Systems Section -->
+            <section id="os" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-windows"></i> Operating Systems Study Guide</h2>
+                    <p>Master OS concepts, process management, memory management, and more</p>
+                </div>
+
+                <div class="cards-grid" id="osTopics"></div>
+                
+                <!-- Uploaded Content for OS -->
+                <div id="osUploadedContent" class="uploaded-content" style="display: none;"></div>
+            </section>
+
+            <!-- C Programming Section -->
+            <section id="cprogramming" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-code"></i> C Programming Study Guide</h2>
+                    <p>Master C programming from basics to advanced concepts</p>
+                </div>
+
+                <div class="cards-grid" id="cTopics"></div>
+                
+                <!-- Uploaded Content for C -->
+                <div id="cUploadedContent" class="uploaded-content" style="display: none;"></div>
+            </section>
+
+            <!-- Java Programming Section -->
+            <section id="java" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fab fa-java"></i> Java Programming Study Guide</h2>
+                    <p>Master the 5 principles of Java OOP: Encapsulation, Inheritance, Polymorphism, Abstraction, and Classes</p>
+                </div>
+
+                <div class="cards-grid" id="javaTopics"></div>
+                
+                <!-- Uploaded Content for Java -->
+                <div id="javaUploadedContent" class="uploaded-content" style="display: none;"></div>
+            </section>
+
+            <!-- LAN Section -->
+            <section id="lan" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-network-wired"></i> LAN Study Guide</h2>
+                    <p>Local Area Network fundamentals and advanced concepts</p>
+                </div>
+
+                <div class="cards-grid" id="lanTopics"></div>
+                
+                <!-- Uploaded Content for Networking -->
+                <div id="networkingUploadedContent" class="uploaded-content" style="display: none;"></div>
+            </section>
+
+            <!-- WAN Section -->
+            <section id="wan" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-globe"></i> WAN Study Guide</h2>
+                    <p>Wide Area Network technologies and protocols</p>
+                </div>
+
+                <div class="cards-grid" id="wanTopics"></div>
+            </section>
+
+            <!-- Quick Reference -->
+            <section class="quick-ref">
+                <h3><i class="fas fa-bolt"></i> Quick Reference Cards</h3>
+                <div class="ref-grid" id="quickRefCards"></div>
+            </section>
+        </div>
+
+        <!-- Study Timer - Stays at bottom right -->
+        <div class="study-timer">
+            <div class="timer-display">
+                <i class="fas fa-clock"></i>
+                <span id="timerDisplay">25:00</span>
+            </div>
+            <button onclick="startTimer()" class="timer-btn"><i class="fas fa-play"></i></button>
+            <button onclick="pauseTimer()" class="timer-btn"><i class="fas fa-pause"></i></button>
+            <button onclick="resetTimer()" class="timer-btn"><i class="fas fa-redo"></i></button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-cloud"></i> CloudNet Study</h4>
+                    <p>Your comprehensive guide to computer science and technology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#cloud">Cloud Computing</a></li>
+                        <li><a href="#os">Operating Systems</a></li>
+                        <li><a href="#cprogramming">C Programming</a></li>
+                        <li><a href="#java">Java Programming</a></li>
+                        <li><a href="#lan">LAN</a></li>
+                        <li><a href="resources.html">All Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Study Tools</h4>
+                    <ul>
+                        <li><a href="#" onclick="showBookmarks()">Bookmarks</a></li>
+                        <li><a href="#" onclick="showNotes()">My Notes</a></li>
+                        <li><a href="#" onclick="showProgress()">Progress</a></li>
+                        <li><a href="#" onclick="showAchievements()">Achievements</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" onclick="showMessage('Help Center coming soon!')">Help Center</a></li>
+                        <li><a href="#" onclick="showMessage('Contact support at support@cloudnetstudy.com')">Contact Us</a></li>
+                        <li><a href="#" onclick="showMessage('FAQ section coming soon!')">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CloudNet Study. All rights reserved. | Made for learners <i class="fas fa-heart"></i></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Profile Settings Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            <h2><i class="fas fa-user-circle"></i> Profile Settings</h2>
+            
+            <div class="profile-photo-section">
+                <img id="profilePhotoPreview" src="https://via.placeholder.com/100x100/2563eb/ffffff?text=U" alt="profile">
+                <div class="photo-upload">
+                    <label for="photoUpload" class="upload-btn">
+                        <i class="fas fa-camera"></i> Upload Photo
+                    </label>
+                    <input type="file" id="photoUpload" accept="image/*" onchange="previewPhoto(this)" style="display: none;">
+                    <button onclick="removePhoto()" class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+            </div>
+
+            <div class="profile-forms">
+                <div class="change-username-form">
+                    <h3>Change Username</h3>
+                    <input type="text" id="currentUsername" placeholder="Current username" readonly>
+                    <input type="text" id="newUsername" placeholder="New username">
+                    <button onclick="updateUsername()" class="profile-btn">Update Username</button>
+                </div>
+
+                <div class="change-password-form">
+                    <h3>Change Password</h3>
+                    <input type="password" id="currentPassword" placeholder="Current password">
+                    <input type="password" id="newPassword" placeholder="New password">
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                    <button onclick="updatePassword()" class="profile-btn">Update Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookmarks Modal -->
+    <div id="bookmarksModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bookmarksModal')">&times;</span>
+            <h2><i class="fas fa-bookmark"></i> Your Bookmarks</h2>
+            <div id="bookmarksList" class="notes-list"></div>
+        </div>
+    </div>
+
+    <!-- Notes Modal -->
+    <div id="notesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('notesModal')">&times;</span>
+            <h2><i class="fas fa-sticky-note"></i> My Notes</h2>
+            <div id="userNotesList" class="notes-list"></div>
+            <div style="margin-top: 20px;">
+                <button onclick="showAddNoteForm()" class="profile-btn">
+                    <i class="fas fa-plus"></i> Add New Note
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Note Modal -->
+    <div id="addNoteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addNoteModal')">&times;</span>
+            <h2><i class="fas fa-plus-circle"></i> Add New Note</h2>
+            <input type="text" id="noteTitleInput" placeholder="Note title" style="width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid var(--border-color); border-radius: 8px;">
+            <textarea id="noteContentInput" placeholder="Write your note here..." style="width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid var(--border-color); border-radius: 8px; min-height: 200px;"></textarea>
+            <select id="noteTopicSelect" class="topic-select" style="margin-bottom: 15px;">
+                <option value="General">General</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="Operating Systems">Operating Systems</option>
+                <option value="C Programming">C Programming</option>
+                <option value="Java Programming">Java Programming</option>
+                <option value="Networking">Networking</option>
+            </select>
+            <button onclick="saveUserNote()" class="profile-btn">
+                <i class="fas fa-save"></i> Save Note
+            </button>
+        </div>
+    </div>
+
+    <!-- Note Viewer Modal -->
+    <div id="noteViewerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('noteViewerModal')">&times;</span>
+            <div id="noteViewerContent"></div>
+        </div>
+    </div>
+
+    <!-- Progress Modal -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('progressModal')">&times;</span>
+            <h2><i class="fas fa-chart-line"></i> Your Progress</h2>
+            <div id="progressContent"></div>
+        </div>
+    </div>
+
+    <!-- Achievements Modal -->
+    <div id="achievementsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('achievementsModal')">&times;</span>
+            <h2><i class="fas fa-trophy"></i> Your Achievements</h2>
+            <div id="achievementsContent"></div>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="message" class="message-toast"></div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

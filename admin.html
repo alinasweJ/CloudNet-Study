@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel • CloudNet Study</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Password Reset Requests Floating Container -->
+    <div id="passwordResetRequestsContainer" class="announcements-container" style="top: 100px; right: 30px; bottom: auto;"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-cloud"></i>
+                <span>CloudNet Study</span>
+            </div>
+            
+            <div class="theme-toggle-nav">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            
+            <div class="auth-section">
+                <div class="user-menu">
+                    <div class="user-dropdown">
+                        <button class="btn-admin" onclick="toggleAdminDropdown()">
+                            <i class="fas fa-crown"></i>
+                            <span id="adminNameDisplay">Admin</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content" id="adminDropdown">
+                            <a href="#" onclick="showAdminProfile()">
+                                <i class="fas fa-user-shield"></i> Admin Profile
+                            </a>
+                            <a href="#" onclick="showChangeUsername()">
+                                <i class="fas fa-user-edit"></i> Change Username
+                            </a>
+                            <a href="#" onclick="showChangePassword()">
+                                <i class="fas fa-key"></i> Change Password
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" onclick="logout()" class="text-danger">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-panel">
+        <!-- Admin Header -->
+        <div class="admin-header">
+            <h1>
+                <i class="fas fa-crown"></i>
+                Admin Control Panel
+            </h1>
+            <div class="maintenance-toggle">
+                <span>Maintenance Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="maintenanceMode" onchange="toggleMaintenanceMode(this.checked)">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="admin-stats-grid">
+            <div class="stat-card clickable" onclick="showUserAnalytics()">
+                <i class="fas fa-users"></i>
+                <div class="stat-info">
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+            </div>
+            <div class="stat-card clickable" onclick="showStudentAnalytics()">
+                <i class="fas fa-user-graduate"></i>
+                <div class="stat-info">
+                    <h3>Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+            </div>
+            <div class="stat-card clickable" onclick="showTopicAnalytics()">
+                <i class="fas fa-book-open"></i>
+                <div class="stat-info">
+                    <h3>Study Topics</h3>
+                    <p id="totalTopics">24</p>
+                </div>
+            </div>
+            <div class="stat-card clickable" onclick="showActiveToday()">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-info">
+                    <h3>Active Today</h3>
+                    <p id="activeToday">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Announcement Section -->
+        <div class="admin-section">
+            <h2><i class="fas fa-bullhorn"></i> Announcements</h2>
+            <div class="announcement-form">
+                <textarea id="announcementText" placeholder="Write announcement here..."></textarea>
+                <button onclick="postAnnouncement()" class="admin-action-btn">
+                    <i class="fas fa-paper-plane"></i> Post Announcement
+                </button>
+            </div>
+            <div class="announcements-list" id="announcementsList"></div>
+        </div>
+
+        <!-- User Management Section -->
+        <div class="admin-section">
+            <h2><i class="fas fa-users-cog"></i> User Management</h2>
+            <div class="user-filters">
+                <input type="text" id="userSearch" placeholder="Search users..." onkeyup="filterUsers()">
+                <select id="roleFilter" onchange="filterUsers()">
+                    <option value="all">All Roles</option>
+                    <option value="student">Students Only</option>
+                    <option value="admin">Admins Only</option>
+                </select>
+                <select id="statusFilter" onchange="filterUsers()">
+                    <option value="all">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="blocked">Blocked</option>
+                </select>
+            </div>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAllUsers" onchange="selectAllUsers(this.checked)"></th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Last Login</th>
+                        <th>Member Since</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userList"></tbody>
+            </table>
+            <div class="bulk-actions" style="margin-top: 15px; display: flex; gap: 10px;">
+                <button onclick="bulkUserAction('block')" class="action-btn-small">
+                    <i class="fas fa-ban"></i> Block Selected
+                </button>
+                <button onclick="bulkUserAction('unblock')" class="action-btn-small">
+                    <i class="fas fa-check"></i> Unblock Selected
+                </button>
+                <button onclick="bulkUserAction('delete')" class="action-btn-small delete">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+            </div>
+        </div>
+
+        <!-- Student Achievements Control Section -->
+        <div class="admin-section">
+            <h2><i class="fas fa-trophy"></i> Student Achievements Control</h2>
+            <p>Manage achievements and star ratings for students</p>
+            
+            <div class="user-filters" style="margin-bottom: 20px;">
+                <input type="text" id="achievementUserSearch" placeholder="Search student..." onkeyup="filterAchievementUsers()">
+            </div>
+            
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Star Rating</th>
+                        <th>Topic Explorer</th>
+                        <th>Download Master</th>
+                        <th>Study Streak</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="achievementUsersList"></tbody>
+            </table>
+        </div>
+
+        <!-- Password Reset Requests History -->
+        <div class="admin-section">
+            <h2><i class="fas fa-history"></i> Password Reset Requests</h2>
+            <p>Manage user requests to reset their passwords.</p>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Requested</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="passwordResetRequestsList"></tbody>
+            </table>
+        </div>
+
+        <!-- Notes Management Section -->
+        <div class="admin-section">
+            <h2><i class="fas fa-sticky-note"></i> Notes Management</h2>
+            <p>Upload and manage study notes for each topic</p>
+            
+            <div class="category-tabs" style="margin-bottom: 20px;">
+                <button class="category-tab" onclick="switchNotesCategory('cloud')">Cloud</button>
+                <button class="category-tab" onclick="switchNotesCategory('os')">OS</button>
+                <button class="category-tab" onclick="switchNotesCategory('c')">C Programming</button>
+                <button class="category-tab active" onclick="switchNotesCategory('java')">Java</button>
+                <button class="category-tab" onclick="switchNotesCategory('networking')">Networking</button>
+            </div>
+            
+            <div class="content-upload" id="notesUploadArea">
+                <h3>Upload Notes for JAVA</h3>
+                <select id="topicSelect" class="topic-select">
+                    <option value="Java OOP Principles">Java OOP Principles</option>
+                    <option value="Java Inheritance">Java Inheritance</option>
+                    <option value="Java Polymorphism">Java Polymorphism</option>
+                    <option value="Java Encapsulation">Java Encapsulation</option>
+                    <option value="Java Abstraction">Java Abstraction</option>
+                    <option value="Java Collections">Java Collections</option>
+                </select>
+                <input type="text" id="noteTitle" placeholder="Note title..." style="width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid var(--border-color); border-radius: 8px;">
+                <textarea id="noteContent" placeholder="Write note content here..." style="width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid var(--border-color); border-radius: 8px; min-height: 150px;"></textarea>
+                <div class="upload-actions">
+                    <button onclick="saveNote('java')" class="admin-action-btn">
+                        <i class="fas fa-save"></i> Save Note
+                    </button>
+                    <button onclick="clearNoteForm()" class="refresh-btn">
+                        <i class="fas fa-undo"></i> Clear
+                    </button>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3>Existing Notes</h3>
+                <table class="notes-table">
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Title</th>
+                            <th>Date Added</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="notesList"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Activity Logs Section -->
+        <div class="admin-section">
+            <h2><i class="fas fa-history"></i> Activity Logs</h2>
+            <div class="logs-controls">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; width: 100%;">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="selectAllLogs" onchange="selectAllLogs(this.checked)">
+                        <span class="checkmark"></span>
+                        Select All
+                    </label>
+                    <button onclick="deleteSelectedLogs()" class="delete-btn">
+                        <i class="fas fa-trash"></i> Delete Selected
+                    </button>
+                    <button onclick="refreshLogs()" class="refresh-btn">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                    <button onclick="exportLogsToCSV()" class="refresh-btn">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                    <input type="text" id="logSearch" placeholder="Search logs..." onkeyup="searchLogs(this.value)" style="flex: 1; padding: 8px; border: 2px solid var(--border-color); border-radius: 8px;">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <input type="date" id="logStartDate" style="padding: 8px; border: 2px solid var(--border-color); border-radius: 8px;">
+                    <input type="date" id="logEndDate" style="padding: 8px; border: 2px solid var(--border-color); border-radius: 8px;">
+                    <button onclick="filterLogsByDate(document.getElementById('logStartDate').value, document.getElementById('logEndDate').value)" class="refresh-btn">
+                        <i class="fas fa-filter"></i> Filter
+                    </button>
+                </div>
+            </div>
+            <table class="logs-table">
+                <thead>
+                    <tr>
+                        <th>Select</th>
+                        <th>Timestamp</th>
+                        <th>Username</th>
+                        <th>Action</th>
+                        <th>IP Address</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="logsList"></tbody>
+            </table>
+        </div>
+
+        <!-- Content Management -->
+        <div class="admin-section">
+            <h2><i class="fas fa-edit"></i> Content Management</h2>
+            <div class="content-categories">
+                <div class="category-tabs">
+                    <button class="category-tab" onclick="switchCategory('cloud')">Cloud</button>
+                    <button class="category-tab" onclick="switchCategory('os')">OS</button>
+                    <button class="category-tab" onclick="switchCategory('c')">C Programming</button>
+                    <button class="category-tab" onclick="switchCategory('networking')">Networking</button>
+                    <button class="category-tab active" onclick="switchCategory('java')">Java</button>
+                </div>
+                <div class="content-upload" id="contentUploadArea">
+                    <h3>Upload Books/Resources for JAVA</h3>
+                    <input type="file" id="bookUpload" accept=".pdf" multiple>
+                    <div class="upload-actions">
+                        <button onclick="uploadFiles('java')" class="admin-action-btn">
+                            <i class="fas fa-upload"></i> Upload
+                        </button>
+                        <button onclick="postFiles()" class="post-btn">
+                            <i class="fas fa-paper-plane"></i> Post to Users
+                        </button>
+                    </div>
+                    <div class="uploaded-files" id="uploadedFiles"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="admin-section">
+            <h2><i class="fas fa-cog"></i> Settings</h2>
+            <div class="settings-grid">
+                <button onclick="showSystemSettings()" class="settings-btn">
+                    <i class="fas fa-sliders-h"></i> Advanced Settings
+                </button>
+                <button onclick="exportData()" class="settings-btn">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button onclick="backupSystem()" class="settings-btn">
+                    <i class="fas fa-database"></i> Backup System
+                </button>
+                <button onclick="clearCache()" class="settings-btn">
+                    <i class="fas fa-trash"></i> Clear Cache
+                </button>
+                <button onclick="viewFullLogs()" class="settings-btn">
+                    <i class="fas fa-list"></i> View Full Logs
+                </button>
+                <button onclick="generateSystemReport()" class="settings-btn">
+                    <i class="fas fa-file-alt"></i> Generate Report
+                </button>
+                <button onclick="cleanupOldLogs(30)" class="settings-btn warning">
+                    <i class="fas fa-clock"></i> Clean Old Logs
+                </button>
+                <button onclick="document.getElementById('backupFile').click()" class="settings-btn">
+                    <i class="fas fa-upload"></i> Restore Backup
+                </button>
+                <input type="file" id="backupFile" accept=".json" style="display: none;" onchange="restoreFromBackup(this.files[0])">
+            </div>
+        </div>
+    </div>
+
+    <!-- User Edit Modal -->
+    <div id="userEditModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('userEditModal')">&times;</span>
+            <h2><i class="fas fa-user-edit"></i> Edit User</h2>
+            <div id="userEditForm"></div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            <h2><i class="fas fa-user-circle"></i> Admin Profile Settings</h2>
+            
+            <div class="profile-photo-section">
+                <img id="profilePhotoPreview" src="https://via.placeholder.com/100x100/2563eb/ffffff?text=U" alt="profile">
+                <div class="photo-upload">
+                    <label for="photoUpload" class="upload-btn">
+                        <i class="fas fa-camera"></i> Upload Photo
+                    </label>
+                    <input type="file" id="photoUpload" accept="image/*" onchange="previewPhoto(this)" style="display: none;">
+                    <button onclick="removePhoto()" class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                </div>
+            </div>
+
+            <div class="profile-forms">
+                <div class="change-username-form">
+                    <h3>Change Username</h3>
+                    <input type="text" id="currentUsername" placeholder="Current username" readonly>
+                    <input type="text" id="newUsername" placeholder="New username">
+                    <button onclick="updateUsername()" class="profile-btn">Update Username</button>
+                </div>
+
+                <div class="change-password-form">
+                    <h3>Change Password</h3>
+                    <input type="password" id="currentPassword" placeholder="Current password">
+                    <input type="password" id="newPassword" placeholder="New password">
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                    <button onclick="updatePassword()" class="profile-btn">Update Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="message" class="message-toast"></div>
+
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

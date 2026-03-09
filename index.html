@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudNet Study • Login or Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-cloud"></i>
+                <span>CloudNet Study</span>
+            </div>
+            
+            <div class="theme-toggle-nav">
+                <i class="fas fa-sun"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider round"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            
+            <div class="language-selector">
+                <select id="languageSelect">
+                    <option value="en">🇺🇸 English</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <div class="auth-full-page">
+        <div class="auth-container-modern">
+            <div class="auth-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <h1>Welcome to CloudNet Study</h1>
+                <p>Your complete computer science learning platform</p>
+                
+                <div class="brand-features">
+                    <div class="feature">
+                        <i class="fas fa-cloud"></i>
+                        <span>Cloud Computing</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-terminal"></i>
+                        <span>C Programming</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Networking</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-windows"></i>
+                        <span>Operating Systems</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fab fa-java"></i>
+                        <span>Java Programming</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-forms-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabUserLogin">
+                        <i class="fas fa-user"></i> User Login
+                    </button>
+                    <button class="auth-tab" id="tabUserSignup">
+                        <i class="fas fa-user-plus"></i> User Signup
+                    </button>
+                    <button class="auth-tab" id="tabAdminLogin">
+                        <i class="fas fa-crown"></i> Admin Login
+                    </button>
+                </div>
+
+                <!-- User Login Form -->
+                <div id="userLoginForm" class="auth-form active">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login to Your Account</h2>
+                    <div id="loginAttemptsLeft" class="attempts-warning"></div>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="loginUsername" placeholder="Username" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('loginPassword')"></i>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" onclick="showForgotPassword()">Forgot Password?</a>
+                        </div>
+
+                        <div class="captcha-container">
+                            <div id="loginCaptcha" class="captcha-question"></div>
+                            <input type="text" id="loginCaptchaInput" placeholder="Enter answer">
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn">
+                            <i class="fas fa-arrow-right"></i> Login
+                        </button>
+                    </form>
+                </div>
+
+                <!-- User Signup Form -->
+                <div id="userSignupForm" class="auth-form">
+                    <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+                    <form id="signupForm">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signupUsername" placeholder="Choose username" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="Email address" required>
+                        </div>
+                        
+                        <div class="password-strength">
+                            <div class="input-group">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signupPassword" placeholder="Password" required>
+                                <i class="fas fa-eye toggle-password" onclick="togglePassword('signupPassword')"></i>
+                            </div>
+                            <div class="strength-meter">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText">Weak password</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-check-circle"></i>
+                            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('confirmPassword')"></i>
+                        </div>
+                        <div id="passwordMatchMessage" class="password-match-error"></div>
+
+                        <div class="terms">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span class="checkmark"></span>
+                                <span>I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></span>
+                            </label>
+                        </div>
+
+                        <div class="captcha-container">
+                            <div id="signupCaptcha" class="captcha-question"></div>
+                            <input type="text" id="signupCaptchaInput" placeholder="Enter answer">
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn">
+                            <i class="fas fa-user-plus"></i> Sign Up
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Admin Login Form -->
+                <div id="adminLoginForm" class="auth-form">
+                    <h2><i class="fas fa-crown"></i> Admin Access Only</h2>
+                    <div class="admin-warning">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>This area is restricted to authorized administrators only.</p>
+                    </div>
+                    <form id="adminForm">
+                        <div class="input-group">
+                            <i class="fas fa-user-shield"></i>
+                            <input type="text" id="adminUsername" placeholder="Admin username" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="adminPassword" placeholder="Admin password" required>
+                            <i class="fas fa-eye toggle-password" onclick="togglePassword('adminPassword')"></i>
+                        </div>
+
+                        <button type="submit" class="auth-submit-btn admin-btn">
+                            <i class="fas fa-sign-in-alt"></i> Admin Login
+                        </button>
+                    </form>
+                    
+                    <div class="demo-credentials">
+                        <p><i class="fas fa-info-circle"></i> Demo Admin:</p>
+                        <p><strong>Username:</strong> YOUR USERNAME | <strong>Password:</strong> YOUR PASSWORD </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="closeModal('forgotPasswordModal')">&times;</span>
+            <h2><i class="fas fa-key"></i> Reset Password Request</h2>
+            <p>Enter your username or email address to request password reset. An admin will review your request.</p>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="resetUsername" placeholder="Username or Email" required>
+            </div>
+            <button onclick="submitForgotPasswordRequest()" class="auth-submit-btn" style="margin-top: 15px;">
+                <i class="fas fa-paper-plane"></i> Submit Request
+            </button>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div id="message" class="message-toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
